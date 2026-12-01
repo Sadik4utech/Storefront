@@ -1,6 +1,3 @@
-from collections.abc import Iterable
-from typing import Any
-
 from django.contrib import admin ,messages
 from django.db.models.aggregates import Count
 from django.db.models.query import QuerySet
@@ -8,25 +5,26 @@ from django.http import HttpRequest
 from django.utils.html import format_html, urlencode
 from django.urls import reverse
 from store.models import Collection, Customer, Order, Product
+
 # Register your models here.
+
+
 
 class InventoryFilter(admin.SimpleListFilter):
     title = 'inventory'
     parameter_name = 'inventory'
 
-    def lookups(self, request: Any, model_admin: Any):
+    def lookups(self, request, model_admin ):
         return [
             ('<10','Low'),
             ('<20','Medium')
         ]
 
-    def queryset(self, request: Any, queryset: QuerySet[Any, Any]) -> QuerySet[Any, Any] | None:
+    def queryset(self, request, queryset):
         if self.value() == '<10':
             return queryset.filter(inventory__lt=10)
         elif self.value() == '<20':
             return queryset.filter(inventory__lt =20 , inventory__gt = 10)
-
-        
 
 
 @admin.register(Collection)

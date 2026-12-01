@@ -23,5 +23,7 @@ admin.site.index_title = 'Admin'
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('_debug_/',include(debug_toolbar.urls))
+    path('_debug_/',include(debug_toolbar.urls)),
+    path('store/',include('store.urls'))
+
 ]
